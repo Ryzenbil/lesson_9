@@ -6,43 +6,40 @@ public class PhoneCleanerRegex {
 
   public static void main(String[] args) {
 
-    Scanner scanner = new Scanner(System.in);
-    while (true) {
-      String input = scanner.nextLine();
-      if (input.equals("0")) {
-        scanner.close();
-        break;
-      }
+      /*TODO:напишите ваш код тут, результат вывести в консоль.
+         нужно у вводимого номера удалять следующие символы "()-" "+"
+         цифру 8 в начале заменять на 7
+         елси 10 цифр в номере то вначале ставить цифру 7
+         если цифр в номере больше 11 или меньше 10 выводить, что указан неверный номер
+         если цифр в номере больше 11 но первая цифра не 7 и не 8 - выводить, что указан неверный номер
+       */
+      Scanner sc = new Scanner(System.in);
+      String phone = sc.nextLine();
+      String regex = "[-()+\\s]";
+      phone = phone.replaceAll(regex, "");
+      String formatPhone = phone;
 
-      // TODO:напишите ваш код тут, результат вывести в консоль.
-      String regex = "[^0-9]";
-      boolean isCorrect = false;
-
-      String telephoneNumber = input.replaceAll(regex, "");
-
-      switch (telephoneNumber.charAt(0)) {
-        case '8':
-              telephoneNumber = telephoneNumber.replaceFirst("8", "7");
-              isCorrect = true;
-              break;
-        case '7':
-              isCorrect = true;
-              break;
-      }
-      if (telephoneNumber.length() == 10) {
-        System.out.println("7".concat(telephoneNumber));
-      } else if((telephoneNumber.length() < 10 || telephoneNumber.length() > 11)
-              || !isCorrect){
-        System.out.println("Неверный формат номера");
+      if (phone.length() < 10 || phone.length() > 11) {
+          System.out.println("Неверный формат номера");
+      } else if (phone.length() == 11 && phone.charAt(0) != '7' && phone.charAt(0) != '8') {
+          System.out.println("Неверный формат номера");
+      } else if (phone.length() == 10) {
+          formatPhone = "7".concat(phone);
+          System.out.println(formatPhone);
+      } else if (phone.length() == 11 && phone.charAt(0) == '8') {
+          formatPhone = phone.replaceFirst("8", "7");
+          System.out.println(formatPhone);
       } else {
-        System.out.println(telephoneNumber);
+          System.out.println(formatPhone);
       }
 
 
 
 
-    }
+
+
+
+
+
   }
-
-
 }

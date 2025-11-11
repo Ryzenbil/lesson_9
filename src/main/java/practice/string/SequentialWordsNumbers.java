@@ -1,55 +1,45 @@
 package practice.string;
 
+import java.util.Arrays;
+
 public class SequentialWordsNumbers {
-
     public static void main(String[] args) {
-        String text = "Это просто текст, ";
-        System.out.println(sequentialWordsNumbers(text));
+        String text1 = "";
+        SequentialWordsNumbers seq = new SequentialWordsNumbers();
+        seq.sequentialWordsNumbers(text1);
     }
 
-    public static String sequentialWordsNumbers(String text){
-        if(text.isEmpty()){
-            return "";
-        }
-        int numerate = 1;
-
-        String empty = " ";
-        String result = "";
-        String clearText = text.strip();
+    public static String sequentialWordsNumbers(String text) {
+        StringBuilder builder = new StringBuilder();
+        int wordsNumber = 1;
         int start = 0;
-        int end;
-
-
-        for(int i = 0;i < clearText.length();i++){
-            String symbol = String.valueOf(clearText.charAt(i));
-            if(symbol.equals(empty)){
-                numerate +=1;
+        int end = text.indexOf(" ", start);
+        while (end != -1) {
+            if (text.isBlank()){
+                break;
             }
+            String word = text.substring(start, end);
+
+            builder.append("(")
+                    .append(wordsNumber)
+                    .append(") ")
+                    .append(word)
+                    .append(" ");
+            wordsNumber++;
+            start = end + 1;
+            end = text.indexOf(" ", start);
         }
-
-        for(int i = 1;i <= numerate;i++){
-            String word;
-            if(i == numerate){
-                end = clearText.length();
-                word = text.substring(start, end);
-            }
-            else {
-                end = clearText.indexOf(" ", start);
-                word = text.substring(start, end) + " ";
-            }
-
-
-            System.out.println(start);
-            start = text.indexOf(word) + word.length();
-
-
-            result = result.concat("(" + i + ") " + word);
-
+        if (text.isBlank() == false){
+            String lastWord = text.substring(start);
+            builder.append("(")
+                    .append(wordsNumber)
+                    .append(") ")
+                    .append(lastWord);
         }
 
 
-        return result;
+        text = builder.toString();
+        System.out.println(text);
+        return text;
     }
-
-
 }

@@ -1,6 +1,7 @@
 package regex;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static practice.regex.SplitText.*;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
