@@ -2,28 +2,28 @@ package practice.regex;
 
 public class SplitText {
 
-  public static void main(String[] args) {
-    String text = "Текст для проверки";
+    public static void main(String[] args) {
+        String text = "this is a sample text for testing, with numbers 123 еапрол and punctuationn!";
+        System.out.println(splitTextIntoWords(text));
+    }
 
-    System.out.println(splitTextIntoWords(text));
-  }
+    public static String splitTextIntoWords(String text) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
 
-  public static String splitTextIntoWords(String text) {
-    //TODO реализуйте метод
-    String empty = "[,\\s0-9\\W]+";
-    String[] words = text.split(empty);
+        String[] words = text.split("[^A-Za-z]+");
 
-    String result = "";
-    for (int i = 1; i <= words.length; i++){
-      if(i == words.length){
-          result = result + words[i-1];
-          break;
-      }
-      result = result.concat(words[i - 1] + "\n");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            if ( word != null && !word.isEmpty()) {
+                result.append(word).append("\n");
+            }
+        }
+
+        return result.toString().strip();
     }
 
 
-    return result;
-  }
 
 }
